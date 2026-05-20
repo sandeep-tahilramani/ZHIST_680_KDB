@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:Reference
+		Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference Uri="../../../sap/zc_ptp_680_kdb_sep_summary_cds/$metadata"><edmx:Include Namespace="ZC_PTP_680_KDB_SEP_SUMMARY_CDS" Alias="SAP"/></edmx:Reference>
+	<edmx:DataServices>
+		<Schema Namespace="zc_ptp_680_kdb_sep_summary_c_van.v1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+			<Annotations Target="ZC_PTP_680_KDB_SEP_SUMMARY_CDS.ZC_PTP_680_KDB_Sep_summaryType/ID"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZC_PTP_680_KDB_SEP_SUMMARY_CDS.ZC_PTP_680_KDB_Sep_summaryType">
+				<Annotation Term="UI.DataPoint" Qualifier="Kdbyeild">
+					<Record><PropertyValue Property="Value" Path="Kdbyeild"/><PropertyValue Property="Title" String=" Kdb Yeild"/>
+						<PropertyValue Property="ValueFormat">
+							<Record><PropertyValue Property="NumberOfFractionalDigits" Int="16"/></Record>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.DataPoint" Qualifier="ProteinSetpoint">
+					<Record><PropertyValue Property="Value" Path="ProteinSetpoint"/><PropertyValue Property="Title" String="Protein Setpoint"/>
+						<PropertyValue Property="ValueFormat">
+							<Record><PropertyValue Property="NumberOfFractionalDigits" Int="16"/></Record>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.LineItem">
+					<Collection>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Plant"/><PropertyValue Property="Value" Path="Plant"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Protein"/><PropertyValue Property="Value" Path="ProteinSetpoint"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="KDB No"/><PropertyValue Property="Value" Path="KdbNumber"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Skim(Lbs)"/><PropertyValue Property="Value" Path="SkimTotal"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="White Mass(Lbs)"/><PropertyValue Property="Value" Path="WhitemassTotal"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Yield"/><PropertyValue Property="Value" Path="Kdbyeild"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="CYTank"/><PropertyValue Property="Value" Path="Cytank"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Date"/><PropertyValue Property="Value" Path="CreatedDate"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Hour"/><PropertyValue Property="Value" Path="Time"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.PresentationVariant">
+					<Record>
+						<PropertyValue Property="SortOrder">
+							<Collection>
+								<Record Type="Common.SortOrderType"><PropertyValue Property="Property" PropertyPath="WhitemassTotal"/><PropertyValue Property="Descending" Bool="false"/></Record>
+								<Record Type="Common.SortOrderType"><PropertyValue Property="Property" PropertyPath="SkimTotal"/><PropertyValue Property="Descending" Bool="false"/></Record>
+								<Record Type="Common.SortOrderType"><PropertyValue Property="Property" PropertyPath="KdbNumber"/><PropertyValue Property="Descending" Bool="false"/></Record>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="GroupBy">
+							<Collection>
+								<PropertyPath>SkimTotal</PropertyPath>
+								<PropertyPath>WhitemassTotal</PropertyPath>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="RequestAtLeast">
+							<Collection>
+								<PropertyPath>SkimTotal</PropertyPath>
+								<PropertyPath>WhitemassTotal</PropertyPath>
+								<PropertyPath>KdbNumber</PropertyPath>
+							</Collection>
+						</PropertyValue>
+						<PropertyValue Property="Visualizations">
+							<Collection>
+								<AnnotationPath>@UI.LineItem</AnnotationPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.SelectionFields">
+					<Collection>
+						<PropertyPath>Plant</PropertyPath>
+						<PropertyPath>CreatedDate</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

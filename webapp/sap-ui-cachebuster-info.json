@@ -1,0 +1,22 @@
+{
+  "manifest-bundle.zip": 1768232706101,
+  "i18n/ListReport/ZC_PTP_680_KDB_Sep_summary/i18n.properties": 1768225404000,
+  "ext/controller/ListReportExt.controller.js": 1768225404000,
+  "manifest.json": 1768232706054,
+  "test/fakeLRep.json": 1768225404000,
+  "localService/mockserver.js": 1768225404000,
+  "Component.js": 1768225404000,
+  "i18n/i18n.properties": 1768225404000,
+  "Component-preload.js": 1768232706550,
+  "Component-dbg.js": 1768225404000,
+  "localService/mockserver-dbg.js": 1768225404000,
+  "ext/controller/ListReportExt-dbg.controller.js": 1768225404000,
+  "neo-app.json": 1768232706753,
+  "di.code-validation.core_issues.json": 1768232710390,
+  "resources.json": 1768232710434,
+  "test/flpSandboxMockServer.html": 1768225404000,
+  "test/flpSandbox.html": 1768225404000,
+  "localService/metadata.xml": 1768225404000,
+  "localService/ZC_PTP_680_KDB_SEP_SUMMARY_C_VAN.xml": 1768225404000,
+  "annotations/annotations.xml": 1768225404000
+}

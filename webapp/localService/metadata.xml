@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:Reference
+		Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZC_PTP_680_KDB_SEP_SUMMARY_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm"><Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+			<EntityType Name="ZC_PTP_680_KDB_Sep_summaryType" sap:semantics="aggregate" sap:label="Kdb Seperation Summary" sap:content-version="1">
+				<Key><PropertyRef Name="ID"/></Key><Property Name="ID" Type="Edm.String" Nullable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Gui_id" Type="Edm.String" MaxLength="36" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Gui Id"
+					sap:quickinfo="Row Counter GUID"/><Property Name="Plant" Type="Edm.String" MaxLength="4" sap:aggregation-role="dimension" sap:display-format="UpperCase"
+					sap:filter-restriction="single-value" sap:required-in-filter="true" sap:label="Plant"/><Property Name="Rptindex" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:display-format="UpperCase"
+					sap:label="Rpt Index" sap:quickinfo="Index number"/><Property Name="ProteinSetpoint" Type="Edm.Decimal" Precision="16" Scale="2" sap:aggregation-role="dimension" sap:label="Protein"
+					sap:quickinfo="Protein Setpoint"/><Property Name="KdbNumber" Type="Edm.String" MaxLength="10" sap:aggregation-role="dimension" sap:display-format="UpperCase"
+					sap:label="KDB No" sap:quickinfo="Kdb Number"/><Property Name="SkimTotal" Type="Edm.Decimal" Precision="16" Scale="2" sap:aggregation-role="measure" sap:label="Skim(Lbs)"
+					sap:quickinfo="Skim Total" sap:filterable="false"/><Property Name="WhitemassTotal" Type="Edm.Decimal" Precision="16" Scale="2" sap:aggregation-role="measure" sap:label="White Mass(Lbs)"
+					sap:quickinfo="White Mass Total" sap:filterable="false"/><Property Name="Kdbyeild" Type="Edm.Decimal" Precision="16" Scale="2" sap:aggregation-role="dimension" sap:label="Yield"
+					sap:quickinfo="Kdb Yeild"/><Property Name="Cytank" Type="Edm.String" MaxLength="20" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="CYTank"
+					sap:quickinfo="Cy Tank"/><Property Name="CreatedDate" Type="Edm.DateTime" Precision="0" sap:aggregation-role="dimension" sap:display-format="Date" sap:label="Date"
+					sap:quickinfo="Date on which the record was created"/><Property Name="Time" Type="Edm.String" MaxLength="8" sap:aggregation-role="dimension" sap:display-format="UpperCase" sap:label="Hour"/></EntityType>
+			<EntityContainer Name="ZC_PTP_680_KDB_SEP_SUMMARY_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ZC_PTP_680_KDB_Sep_summary" EntityType="ZC_PTP_680_KDB_SEP_SUMMARY_CDS.ZC_PTP_680_KDB_Sep_summaryType"
+				sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:requires-filter="true" sap:content-version="1"/></EntityContainer><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_PTP_680_KDB_SEP_SUMMARY_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_PTP_680_KDB_SEP_SUMMARY_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
